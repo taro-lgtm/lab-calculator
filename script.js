@@ -140,7 +140,17 @@ function openCalculator(toolId) {
     }
 
     calculatorTitle.textContent = tool.title;
+if (toolId === "elisa") {
 
+    renderElisa(calculatorContent);
+
+    home.hidden = true;
+    calculator.hidden = false;
+
+    window.scrollTo(0, 0);
+
+    return;
+}
     calculatorContent.innerHTML = `
         <div class="calculator-panel">
             <p>${tool.description}</p>
