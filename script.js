@@ -140,6 +140,13 @@ function openCalculator(toolId) {
     }
 
     calculatorTitle.textContent = tool.title;
+    if (["reagent", "conversion"].includes(toolId)) {
+    renderReagent(calculatorContent, toolId);
+    home.hidden = true;
+    calculator.hidden = false;
+    window.scrollTo(0, 0);
+    return;
+}
     if (["protein", "serial", "dilution"].includes(toolId)) {
     renderBasic(calculatorContent, toolId);
     home.hidden = true;
