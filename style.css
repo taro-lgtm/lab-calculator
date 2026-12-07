@@ -1,2 +1,419 @@
-/* Lab Calculator
-   デザイン・レイアウト・スマートフォン対応 */
+
+/* ========================================
+   Lab Calculator
+   共通デザイン・スマートフォン対応
+======================================== */
+
+/* 基本設定 */
+
+:root {
+    --primary: #17665d;
+    --primary-dark: #104d46;
+    --primary-light: #e8f4f1;
+    --background: #f5f7fa;
+    --white: #ffffff;
+    --text: #24313d;
+    --text-secondary: #657482;
+    --border: #dce3e8;
+    --error: #c0392b;
+    --warning: #a66a12;
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Noto Sans JP", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* ヘッダー */
+
+.site-header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 26px 20px;
+}
+
+.header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 0.5px;
+}
+
+.site-header p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+
+/* メイン画面 */
+
+.container {
+    max-width: 1000px;
+    min-height: 65vh;
+    margin: 0 auto;
+    padding: 28px 20px;
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.description {
+    margin: 0 0 20px;
+    color: var(--text-secondary);
+}
+
+
+/* 検索欄 */
+
+#search {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+
+/* カテゴリー選択 */
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.category {
+    padding: 9px 18px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.category.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+
+/* 計算ツール一覧 */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 160px;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: left;
+    color: var(--text);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.2s,
+                background 0.2s,
+                transform 0.2s;
+}
+
+@media (hover: hover) {
+    .tool-card:hover {
+        border-color: var(--primary);
+        background: var(--primary-light);
+        transform: translateY(-2px);
+    }
+}
+
+.tool-card:active {
+    transform: scale(0.98);
+}
+
+.tool-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.tool-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.tool-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+#no-results {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+
+/* 計算画面 */
+
+.back-button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    padding: 10px 0;
+    margin-bottom: 16px;
+    font-weight: bold;
+}
+
+.calculator-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+
+/* 計算結果 */
+
+.result-box {
+    background: var(--primary-light);
+    border: 1px solid #b8d9d2;
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.result-value {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.result-table th,
+.result-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.result-table td:last-child {
+    text-align: right;
+    font-weight: bold;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+
+/* 操作ボタン */
+
+.primary-button,
+.secondary-button {
+    min-height: 44px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--primary);
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+/* エラー・警告 */
+
+.error-message {
+    color: var(--error);
+    background: #fff0ee;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.warning-message {
+    color: var(--warning);
+    background: #fff6e5;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+
+/* フッター */
+
+.site-footer {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 24px 16px;
+    font-size: 12px;
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+
+/* タブレット・スマートフォン対応 */
+
+@media (max-width: 768px) {
+    .tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .site-header h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        padding: 22px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header {
+        padding: 20px 16px;
+    }
+
+    .tool-card {
+        padding: 14px;
+        min-height: 145px;
+    }
+
+    .tool-card h3 {
+        font-size: 16px;
+    }
+
+    .tool-card p {
+        font-size: 12px;
+    }
+
+    .tool-icon {
+        font-size: 26px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .calculator-panel {
+        padding: 16px;
+    }
+
+    .button-group button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-card {
+        transition: none;
+    }
+}
+
