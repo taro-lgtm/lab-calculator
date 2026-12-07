@@ -153,7 +153,7 @@ function renderElisa(container) {
     };
 
     const format = number => {
-        return Number(number.toPrecision(8)).toString();
+        return Number(number.toPrecision(3)).toString();
     };
 
     let copyText = "";
