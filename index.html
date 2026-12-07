@@ -6,9 +6,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Lab Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-    <h1>研究実験計算ツール</h1>
-    <p>公開テストに成功しました。</p>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <h1>Lab Calculator</h1>
+            <p>研究実験計算ツール</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="home">
+
+            <h2>計算ツールを選択</h2>
+
+            <p class="description">
+                使用したい計算ツールを選択してください。
+            </p>
+
+            <input
+                type="search"
+                id="search"
+                placeholder="計算ツールを検索..."
+                aria-label="計算ツールを検索"
+            >
+
+            <div class="categories">
+                <button class="category active" data-category="all">
+                    すべて
+                </button>
+                <button class="category" data-category="basic">
+                    基本計算
+                </button>
+                <button class="category" data-category="experiment">
+                    実験別
+                </button>
+            </div>
+
+            <div class="tool-grid">
+
+                <button class="tool-card"
+                        data-tool="elisa"
+                        data-category="experiment">
+                    <span class="tool-icon">🧫</span>
+                    <h3>ELISA</h3>
+                    <p>抗体・バッファー・発色液の調製</p>
+                </button>
+
+                <button class="tool-card"
+                        data-tool="sdspage"
+                        data-category="experiment">
+                    <span class="tool-icon">🧬</span>
+                    <h3>SDS-PAGE</h3>
+                    <p>分離ゲル・濃縮ゲルの調製</p>
+                </button>
+
+                <button class="tool-card"
+                        data-tool="protein"
+                        data-category="basic">
+                    <span class="tool-icon">📈</span>
+                    <h3>タンパク質濃度</h3>
+                    <p>吸光度・吸光係数から濃度を算出</p>
+                </button>
+
+                <button class="tool-card"
+                        data-tool="serial"
+                        data-category="basic">
+                    <span class="tool-icon">🧪</span>
+                    <h3>段階希釈</h3>
+                    <p>希釈系列・各段階の必要量</p>
+                </button>
+
+                <button class="tool-card"
+                        data-tool="reagent"
+                        data-category="basic">
+                    <span class="tool-icon">⚗️</span>
+                    <h3>試薬調製</h3>
+                    <p>目的濃度・液量から秤量値を算出</p>
+                </button>
+
+                <button class="tool-card"
+                        data-tool="conversion"
+                        data-category="basic">
+                    <span class="tool-icon">🔄</span>
+                    <h3>濃度換算</h3>
+                    <p>モル濃度・質量濃度の単位変換</p>
+                </button>
+
+                <button class="tool-card"
+                        data-tool="dilution"
+                        data-category="basic">
+                    <span class="tool-icon">💧</span>
+                    <h3>希釈計算</h3>
+                    <p>原液量・希釈液量の算出</p>
+                </button>
+
+            </div>
+
+            <p id="no-results" hidden>
+                該当する計算ツールがありません。
+            </p>
+
+        </section>
+
+        <section id="calculator" hidden>
+
+            <button id="back-button" class="back-button">
+                ← ホームに戻る
+            </button>
+
+            <h2 id="calculator-title"></h2>
+
+            <div id="calculator-content"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>入力データは外部に送信されません。</p>
+        <p>Lab Calculator — Ver. 0.1</p>
+    </footer>
+
 </body>
 </html>
