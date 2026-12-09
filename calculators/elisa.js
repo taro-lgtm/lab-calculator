@@ -33,7 +33,7 @@ function renderElisa(container) {
     get('direct-fields').hidden=get('cm').value!=='direct';get('abs-fields').hidden=get('cm').value!=='abs';
     get('uniform-fields').hidden=get('pm').value!=='uniform';get('serial-fields').hidden=get('pm').value!=='serial';
     let html='', lines=[], errors=0;get('status').textContent='';
-    function output(title,rows,notes=[]){if(rows.some(r=>typeof r[1]==='number'&&!Number.isFinite(r[1])))throw Error('計算範囲を超えています。');html+=`<div class="result-box"><h3>${esc(title)}</h3><table class="result-table">${rows.map(([k,n,u=''])=>`<tr><td>${esc(k)}</td><td>${esc(typeof n==='number'?fmt(n):n)} ${esc(u)}</td></tr>`).join('')}</table>${notes.map(n=>`<div class="warning-message">${esc(n)}</div>`).join('')}</div>`;lines.push(title,...rows.map(([k,n,u=''])=>`${k}: ${typeof n==='number'?fmt(n):n} ${u}`),...notes,'');}
+    function output(title,rows,notes=[]){if(rows.some(r=>typeof r[1]==='number'&&!Number.isFinite(r[1])))throw Error('計算範囲を超えています。');html+=`<div class="result-box"><h3>${esc(title)}</h3><table class="result-table">${rows.map(([k,n,u=''])=>`<tr><td>${esc(k)}</td><td>${esc(typeof n==='number'?fmt(n):n)} ${esc(u)}</td></tr>`).join('')}</table>${notes.map(n=>`<div class="warning-message">${esc(n)}</div>`).join('')}</div>`;lines.push(title,...rows.map(([k,n,u=''])=>`${k}: ${typeof n==='number'?fmt(n):n} ${u}`),'');}
     function attempt(title,fn){try{fn();}catch(e){errors++;html+=`<div class="error-message">${esc(title)}：${esc(e.message)}</div>`;}}
     function micro(n){return n>0&&n<1?['1 µL未満の分注量があります。ピペットの適正範囲・中間希釈を確認してください。']:[];}
     let f;try{f=1+num('extra')/100;}catch(e){get('results').textContent=e.message;get('copy').disabled=true;return;}
